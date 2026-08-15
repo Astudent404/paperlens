@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Fake MinerU CLI for tests. Mimics: -v/--version, --help, -p/-o/-m parsing,
+output layout <output>/<stem>/<method>/<stem>.md + images/.
+
+Env hooks: FAKE_MINERU_SLEEP (seconds), FAKE_MINERU_NO_MD=1, FAKE_MINERU_EXTRA_MD=1,
+FAKE_MINERU_LOG (append one line per parse invocation to this file).
+"""
+
+import os
+import sys
+import time
+from pathlib import Path
+
+FAKE_MD = """Fake Paper Title
+
+# 1 Introduction
+
+This is a fake MinerU output used by the PaperLens test suite. It contains
+enough text to look like a real extraction. The research problem, its
+background and the authors' motivation are introduced here, with related work.
+
+![Figure 1](images/fake_fig1.jpg)
+
+# 2 Method
+
+We do nothing, deterministically. The method section describes the approach,
+the model architecture and the main algorithm components of the framework.
+
+# 3 Experiments
+
+The experiments report evaluation results on a benchmark dataset, including
+metrics, baselines and an ablation study.
+
+# 4 Conclusion
+
+We discuss limitations, threats to validity and future work in this final
+discussion and conclusion.
+"""
+
+
+def main() -> int:
+    args = sys.argv[1:]
+    if "--version" in args or "-v" in args:
+        print("mineru, version 2.5.0-fake")
+        return 0
+    if "--help" in args:
+        print("Usage: mineru [OPTIONS]\n  -p PATH  Input file\n  -o PATH  Output directory")
+        return 0
+
+    input_path = None
+    output_path = None
+    method = "auto"
+    i = 0
+    while i < len(args):
+        if args[i] in ("-p", "--path"):
+            input_path = args[i + 1]
+            i += 2
+        elif args[i] in ("-o", "--output"):
+            output_path = args[i + 1]
+            i += 2
+        elif args[i] in ("-m", "--method"):
+            method = args[i + 1]
+            i += 2
+        else:
+            i += 1
+    if not input_path or not output_path:
+        print("missing required -p/-o", file=sys.stderr)
+        return 2
+
+    sleep = float(os.environ.get("FAKE_MINERU_SLEEP", "0"))
+    if sleep > 0:
+        time.sleep(sleep)
+
+    log_path = os.environ.get("FAKE_MINERU_LOG")
+    if log_path:
+        with open(log_path, "a", encoding="utf-8") as handle:
+            handle.write(f"parse {input_path}\n")
+
+    stem = Path(input_path).stem
+    out_dir = Path(output_path) / stem / method
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    if not os.environ.get("FAKE_MINERU_NO_MD"):
+        (out_dir / f"{stem}.md").write_text(FAKE_MD, encoding="utf-8")
+    images = out_dir / "images"
+    images.mkdir(exist_ok=True)
+    (images / "fake_fig1.jpg").write_bytes(b"\xff\xd8\xff\xe0fake-jpeg")
+
+    if os.environ.get("FAKE_MINERU_EXTRA_MD"):
+        extra = out_dir / "extra"
+        extra.mkdir(exist_ok=True)
+        (extra / "note.md").write_text("# Note\n\nsmall\n", encoding="utf-8")
+
+    print(f"fake mineru parsed {input_path} -> {out_dir}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

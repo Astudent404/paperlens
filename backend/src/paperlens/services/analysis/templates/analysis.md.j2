@@ -1,0 +1,276 @@
+# {{ a.metadata.title }}
+
+> {{ a.one_sentence_takeaway }}
+
+## 1. 基本信息
+{% if meta_rows %}
+| 字段 | 内容 |
+|------|------|
+{% for label, value in meta_rows -%}
+| {{ label }} | {{ value }} |
+{% endfor %}
+{% else %}
+{{ empty_note }}
+{% endif %}
+## 2. 执行摘要
+
+{{ a.executive_summary or empty_note }}
+
+## 3. 研究背景
+
+{{ a.research_problem.background or empty_note }}
+
+## 4. 论文试图解决什么问题
+
+### 4.1 核心问题
+
+{{ a.research_problem.research_problem or empty_note }}
+{% if a.research_problem.one_sentence_problem %}
+
+一句话概括：{{ a.research_problem.one_sentence_problem }}
+{% endif %}
+{% if a.research_problem.research_questions %}
+
+研究问题：
+{% for question in a.research_problem.research_questions -%}
+- {{ question }}
+{% endfor %}
+{% endif %}
+### 4.2 现有方法的不足
+{% if problem_limitations %}
+{% for claim in problem_limitations -%}
+- {{ claim.text }}
+{% if claim.evidence %}  > Evidence: {{ claim.evidence }}
+{% endif %}
+{% endfor %}
+{% else %}
+{{ empty_note }}
+{% endif %}
+### 4.3 作者的动机
+
+{{ a.research_problem.motivation or empty_note }}
+
+## 5. 核心 Idea
+
+{{ a.method.core_idea or empty_note }}
+
+## 6. 方法详解
+
+### 6.1 整体架构
+
+{{ a.method.method_overview or empty_note }}
+{% if a.method.architecture_or_pipeline %}
+
+{% for step in a.method.architecture_or_pipeline -%}
+- {{ step }}
+{% endfor %}
+{% endif %}
+### 6.2 关键组件
+{% if components %}
+{% for component in components -%}
+- **{{ component.name }}**：{{ component.purpose }}。{{ component.mechanism }}
+{% if component.evidence %}  > Evidence: {{ component.evidence }}
+{% endif %}
+{% endfor %}
+{% else %}
+{{ empty_note }}
+{% endif %}
+### 6.3 算法 / 流程
+{% if a.method.algorithm_steps %}
+{% for step in a.method.algorithm_steps -%}
+{{ loop.index }}. {{ step }}
+{% endfor %}
+{% else %}
+{{ empty_note }}
+{% endif %}
+{% if a.method.training_or_optimization %}
+### 6.4 训练 / 优化
+
+{{ a.method.training_or_optimization }}
+{% endif %}
+{% if a.method.inference_or_usage %}
+### 6.5 推理 / 使用
+
+{{ a.method.inference_or_usage }}
+{% endif %}
+### 6.6 重要公式
+{% if a.method.important_formulas %}
+{% for formula in a.method.important_formulas -%}
+- {{ formula }}
+{% endfor %}
+{% else %}
+{{ empty_note }}
+{% endif %}
+{% if a.method.assumptions %}
+### 6.7 重要假设
+
+{% for assumption in a.method.assumptions -%}
+- {{ assumption }}
+{% endfor %}
+{% endif %}
+## 7. 实验设计
+
+### 7.1 数据集
+{% if a.experiments.datasets %}
+{% for dataset in a.experiments.datasets -%}
+- **{{ dataset.name }}**{% if dataset.purpose %}：{{ dataset.purpose }}{% endif %}
+
+{% endfor %}
+{% else %}
+{{ empty_note }}
+{% endif %}
+### 7.2 基线
+{% if a.experiments.baselines %}
+{% for baseline in a.experiments.baselines -%}
+- {{ baseline }}
+{% endfor %}
+{% else %}
+{{ empty_note }}
+{% endif %}
+### 7.3 评价指标
+{% if a.experiments.metrics %}
+{% for metric in a.experiments.metrics -%}
+- {{ metric }}
+{% endfor %}
+{% else %}
+{{ empty_note }}
+{% endif %}
+### 7.4 实验设置
+
+{{ a.experiments.experimental_setup or empty_note }}
+
+## 8. 核心实验结果
+{% if main_results %}
+{% for result in main_results -%}
+- {{ result.claim }}{% if result.detail %}（{{ result.detail }}）{% endif %}
+
+{% if result.evidence %}  > Evidence: {{ result.evidence }}
+{% endif %}
+{% endfor %}
+{% else %}
+{{ empty_note }}
+{% endif %}
+## 9. Ablation Study
+{% if ablations %}
+{% for result in ablations -%}
+- {{ result.claim }}{% if result.detail %}（{{ result.detail }}）{% endif %}
+
+{% if result.evidence %}  > Evidence: {{ result.evidence }}
+{% endif %}
+{% endfor %}
+{% else %}
+{{ empty_note }}
+{% endif %}
+## 10. 鲁棒性 / 泛化
+{% if robustness %}
+{% for result in robustness -%}
+- {{ result.claim }}{% if result.detail %}（{{ result.detail }}）{% endif %}
+
+{% if result.evidence %}  > Evidence: {{ result.evidence }}
+{% endif %}
+{% endfor %}
+{% else %}
+{{ empty_note }}
+{% endif %}
+## 11. 效率
+{% if efficiency %}
+{% for result in efficiency -%}
+- {{ result.claim }}{% if result.detail %}（{{ result.detail }}）{% endif %}
+
+{% if result.evidence %}  > Evidence: {{ result.evidence }}
+{% endif %}
+{% endfor %}
+{% else %}
+{{ empty_note }}
+{% endif %}
+## 12. 论文的主要贡献
+{% if contributions %}
+{% for claim in contributions -%}
+- {{ claim.text }}
+{% if claim.evidence %}  > Evidence: {{ claim.evidence }}
+{% endif %}
+{% endfor %}
+{% else %}
+{{ empty_note }}
+{% endif %}
+## 13. Limitations
+
+### 13.1 作者明确指出
+{% if author_limitations %}
+{% for claim in author_limitations -%}
+- {{ claim.text }}
+{% if claim.evidence %}  > Evidence: {{ claim.evidence }}
+{% endif %}
+{% endfor %}
+{% else %}
+{{ empty_note }}
+{% endif %}
+### 13.2 PaperLens 分析
+
+以下内容为 PaperLens 基于论文内容的 AI 推断，并非作者陈述：
+{% if inferred_limitations %}
+{% for claim in inferred_limitations -%}
+- {{ claim.text }}（AI 推断）
+{% if claim.evidence %}  > Evidence: {{ claim.evidence }}
+{% endif %}
+{% endfor %}
+{% else %}
+{{ empty_note }}
+{% endif %}
+## 14. Future Work
+{% if future_work %}
+{% for claim in future_work -%}
+- {{ claim.text }}
+{% if claim.evidence %}  > Evidence: {{ claim.evidence }}
+{% endif %}
+{% endfor %}
+{% else %}
+{{ empty_note }}
+{% endif %}
+## 15. 可复现性
+{% set repro = a.reproducibility %}
+{% if repro.code_available is not none or repro.data_available is not none or repro.code_url or repro.data_url or repro.model_or_checkpoint_url or repro.implementation_notes %}
+- 代码可用：{% if repro.code_available is none %}未知{% elif repro.code_available %}是{% else %}否{% endif %}
+{% if repro.code_url %}- 代码地址：{{ repro.code_url }}
+{% endif %}
+- 数据可用：{% if repro.data_available is none %}未知{% elif repro.data_available %}是{% else %}否{% endif %}
+
+{% if repro.data_url %}- 数据地址：{{ repro.data_url }}
+{% endif %}
+{% if repro.model_or_checkpoint_url %}- 模型/权重：{{ repro.model_or_checkpoint_url }}
+{% endif %}
+{% if repro.implementation_notes %}
+实现备注：
+{% for note in repro.implementation_notes -%}
+- {{ note }}
+{% endfor %}
+{% endif %}
+{% else %}
+{{ empty_note }}
+{% endif %}
+## 16. 可以复用的研究 Idea
+{% if a.reusable_ideas %}
+{% for idea in a.reusable_ideas -%}
+- {{ idea }}
+{% endfor %}
+{% else %}
+{{ empty_note }}
+{% endif %}
+## 17. 重要图表
+{% if a.important_figures_or_tables %}
+{% for figure in a.important_figures_or_tables -%}
+- {{ figure }}
+{% endfor %}
+{% else %}
+{{ empty_note }}
+{% endif %}
+## 18. Evidence Index
+
+{% if evidence_index %}
+{% for chunk_id, heading in evidence_index -%}
+- `{{ chunk_id }}`{% if heading %} — {{ heading }}{% endif %}
+
+{% endfor %}
+{% else %}
+{{ empty_note }}
+{% endif %}

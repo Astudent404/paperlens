@@ -1,0 +1,66 @@
+# PaperLens 分类体系（封闭集合，classification 阶段只能从这里选择）
+# 规则：选择最具体的领域作为 primary_category；边界情况用 confidence + secondary_category 承载。
+categories:
+  - name: Computer Science
+    description: 计算机科学总领域，仅在无法归入更具体的子领域时使用
+  - name: Artificial Intelligence
+    description: 人工智能总领域，包括推理、规划、知识表示与通用智能方法
+  - name: Machine Learning
+    description: 机器学习方法本身：模型、训练算法、优化、表示学习与理论基础
+  - name: Natural Language Processing
+    description: 自然语言处理：语言模型、机器翻译、信息抽取、问答与文本生成
+  - name: Computer Vision
+    description: 计算机视觉：图像识别、目标检测、分割、视频理解与视觉生成
+  - name: Robotics
+    description: 机器人学：运动规划、控制、操作、导航与具身智能
+  - name: Data Science
+    description: 数据科学与数据挖掘：数据分析方法、统计学习应用与数据工程
+  - name: Systems
+    description: 计算机系统：操作系统、分布式系统、数据库、网络与体系结构
+  - name: Security
+    description: 安全与隐私：系统安全、密码学、对抗攻防与隐私保护
+  - name: Human-Computer Interaction
+    description: 人机交互：交互设计、用户研究、可用性与交互系统
+  - name: Mathematics
+    description: 数学：纯数学、应用数学、概率统计与最优化理论
+  - name: Physics
+    description: 物理学：凝聚态、量子、粒子物理与计算物理
+  - name: Chemistry
+    description: 化学：计算化学、药物化学与化学反应建模
+  - name: Biology
+    description: 生物学：计算生物学、生物信息学与基因组学
+  - name: Medicine
+    description: 医学：临床、医学影像、药物研发与健康信息学
+  - name: Materials Science
+    description: 材料科学：材料发现、性质预测与计算材料学
+  - name: Engineering
+    description: 工程学：电子、机械、土木等工程学科的通用研究
+  - name: Economics
+    description: 经济学：计量经济学、博弈论与计算经济学
+  - name: Social Science
+    description: 社会科学：社会学、政治学、心理学与计算社会科学
+  - name: Other
+    description: 无法归入以上任何类别的研究
+
+# 标签别名归一化映射：小写归一并 trim 后按此表统一到规范形式（M12）
+tag_aliases:
+  llm: LLM
+  large language model: LLM
+  large language models: LLM
+  大语言模型: LLM
+  大模型: LLM
+  gpt: GPT
+  transformer: Transformer
+  diffusion model: Diffusion Model
+  扩散模型: Diffusion Model
+  reinforcement learning: Reinforcement Learning
+  强化学习: Reinforcement Learning
+  rag: RAG
+  retrieval-augmented generation: RAG
+  检索增强生成: RAG
+  multi-agent: Multi-Agent
+  多智能体: Multi-Agent
+  fine-tuning: Fine-tuning
+  微调: Fine-tuning
+  knowledge graph: Knowledge Graph
+  知识图谱: Knowledge Graph

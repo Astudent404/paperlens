@@ -1,0 +1,28 @@
+# Secrets
+.env
+*.key
+*.pem
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / frontend
+node_modules/
+dist/
+.next/
+out/
+
+# Workspace runtime data (keep the placeholder)
+workspace/*
+!workspace/.gitkeep
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
